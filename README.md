@@ -143,30 +143,32 @@ Copy-Item .env.example .env
 python -m backend.scripts.seed --reset
 ```
 
-### B. Run Backend API
+### B. Run Both Frontend + Backend on One Localhost (Recommended)
 
 ```powershell
-uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
+# Build the React frontend into frontend/dist
+cd frontend
+npm install
+npm run build
+cd ..
+
+# Start FastAPI — serves BOTH the portal UI and the API on http://127.0.0.1:8000
+uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 ```
 
+- Portal UI: `http://127.0.0.1:8000/`
 - Health check: `http://127.0.0.1:8000/health`
 - Swagger UI: `http://127.0.0.1:8000/docs`
+- API endpoints: `http://127.0.0.1:8000/api/applications`
 
-### C. Run Frontend Portal (separate terminal)
+### C. Alternative: Run Frontend Dev Server Separately (Hot Reload)
 
 ```powershell
 cd frontend
-npm install
 npm run dev
 ```
 
-- Portal UI: `http://127.0.0.1:5173` (proxies `/api` and `/health` to `http://127.0.0.1:8000`).
-- Production build check:
-
-```powershell
-cd frontend
-npm run build
-```
+- Dev UI: `http://127.0.0.1:5173` (proxies `/api`, `/health`, `/docs`, `/redoc`, and `/openapi.json` to `http://127.0.0.1:8000`).
 
 ### D. Run Automated Tests & Regenerate Validation Evidence
 

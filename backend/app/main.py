@@ -7,6 +7,8 @@ from typing import Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Query, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from .config import REPO_ROOT, Settings, get_settings
 from .database import seed_database
@@ -248,6 +250,44 @@ def create_app(settings_override: Optional[Settings] = None) -> FastAPI:
                 detail=str(exc),
             ) from exc
         return _to_status_response(updated)
+
+    frontend_dist_dir = (REPO_ROOT / "frontend" / "dist").resolve()
+    assets_dir = frontend_dist_dir / "assets"
+    index_file = frontend_dist_dir / "index.html"
+    reserved_prefixes = ("api/", "docs", "redoc", "openapi.json", "health")
+
+    if assets_dir.is_dir():
+        application.mount(
+            "/assets",
+            StaticFiles(directory=str(assets_dir)),
+            name="frontend-assets",
+        )
+
+    @application.get("/", include_in_schema=False)
+    def serve_frontend_root():
+        if index_file.is_file():
+            return FileResponse(index_file)
+        return JSONResponse(
+            {
+                "service": "swynex-application-api",
+                "message": "Frontend build not found. Run 'cd frontend && npm run build' to serve UI here.",
+                "docs": "/docs",
+                "health": "/health",
+            }
+        )
+
+    @application.get("/{full_path:path}", include_in_schema=False)
+    def serve_frontend_spa(full_path: str):
+        if full_path in ("api", "health", "docs", "redoc", "openapi.json") or full_path.startswith(
+            reserved_prefixes
+        ):
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found.")
+        if index_file.is_file():
+            candidate = (frontend_dist_dir / full_path).resolve()
+            if candidate.is_file() and candidate.is_relative_to(frontend_dist_dir):
+                return FileResponse(candidate)
+            return FileResponse(index_file)
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found.")
 
     return application
 
