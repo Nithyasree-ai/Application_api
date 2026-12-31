@@ -1,0 +1,289 @@
+[
+  {
+    "case_id": "T10",
+    "method": "GET",
+    "path": "/health",
+    "status_code": 200,
+    "response": {
+      "status": "ok",
+      "service": "swynex-application-api",
+      "environment": "validation",
+      "dataset_label": "SYNTHETIC / PRACTICE DATA",
+      "total_applications": 24,
+      "working_store": "validation.db"
+    }
+  },
+  {
+    "case_id": "T01",
+    "method": "POST / GET / GET status",
+    "path": "/api/applications",
+    "request": {
+      "application_id": "APPLICATION-0025",
+      "role": "requester",
+      "status": "pending",
+      "submitted_date": "Submitted Date 6",
+      "reviewer_role": "recruiter"
+    },
+    "post_status_code": 201,
+    "post_response": {
+      "application_id": "APPLICATION-0025",
+      "role": "requester",
+      "status": "pending",
+      "submitted_date": "Submitted Date 6",
+      "reviewer_role": "recruiter"
+    },
+    "list_status_code": 200,
+    "list_total_after_create": 25,
+    "status_code": 200,
+    "status_response": {
+      "application_id": "APPLICATION-0025",
+      "role": "requester",
+      "status": "pending",
+      "submitted_date": "Submitted Date 6",
+      "reviewer_role": "recruiter",
+      "allowed_next_statuses": [
+        "open",
+        "closed"
+      ],
+      "dataset_notice": "SYNTHETIC / PRACTICE DATA \u2014 no real PII or production records."
+    }
+  },
+  {
+    "case_id": "T02",
+    "method": "POST",
+    "path": "/api/applications",
+    "empty_body_status_code": 422,
+    "empty_body_response": {
+      "detail": [
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "application_id"
+          ],
+          "msg": "Field required",
+          "input": {}
+        },
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "role"
+          ],
+          "msg": "Field required",
+          "input": {}
+        },
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "status"
+          ],
+          "msg": "Field required",
+          "input": {}
+        },
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "submitted_date"
+          ],
+          "msg": "Field required",
+          "input": {}
+        },
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "reviewer_role"
+          ],
+          "msg": "Field required",
+          "input": {}
+        }
+      ]
+    },
+    "missing_fields_status_code": 422,
+    "missing_fields_response": {
+      "detail": [
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "role"
+          ],
+          "msg": "Field required",
+          "input": {
+            "application_id": "APPLICATION-0026",
+            "submitted_date": "Submitted Date 6",
+            "reviewer_role": "recruiter"
+          }
+        },
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "status"
+          ],
+          "msg": "Field required",
+          "input": {
+            "application_id": "APPLICATION-0026",
+            "submitted_date": "Submitted Date 6",
+            "reviewer_role": "recruiter"
+          }
+        }
+      ]
+    },
+    "list_total_after_rejected": 25
+  },
+  {
+    "case_id": "T03",
+    "method": "POST",
+    "path": "/api/applications",
+    "request": {
+      "application_id": "APPLICATION-0028",
+      "role": "owner",
+      "status": "archived",
+      "submitted_date": "Submitted Date 6",
+      "reviewer_role": "recruiter"
+    },
+    "status_code": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "enum",
+          "loc": [
+            "body",
+            "status"
+          ],
+          "msg": "Input should be 'pending', 'open' or 'closed'",
+          "input": "archived",
+          "ctx": {
+            "expected": "'pending', 'open' or 'closed'"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "T04",
+    "method": "POST",
+    "path": "/api/applications",
+    "request": {
+      "application_id": "APPLICATION-0001",
+      "role": "owner",
+      "status": "pending",
+      "submitted_date": "Submitted Date 1",
+      "reviewer_role": "recruiter"
+    },
+    "status_code": 409,
+    "response": {
+      "detail": "Application 'APPLICATION-0001' already exists."
+    }
+  },
+  {
+    "case_id": "T05",
+    "method": "GET",
+    "path": "/api/applications/APPLICATION-9999/status",
+    "status_code": 404,
+    "response": {
+      "detail": "Application 'APPLICATION-9999' was not found."
+    }
+  },
+  {
+    "case_id": "T06",
+    "method": "PATCH",
+    "path": "/api/applications/APPLICATION-0001/status",
+    "request": {
+      "status": "open",
+      "reviewer_role": "viewer"
+    },
+    "status_code": 200,
+    "response": {
+      "application_id": "APPLICATION-0001",
+      "role": "owner",
+      "status": "open",
+      "submitted_date": "Submitted Date 1",
+      "reviewer_role": "viewer",
+      "allowed_next_statuses": [
+        "pending",
+        "closed"
+      ],
+      "dataset_notice": "SYNTHETIC / PRACTICE DATA \u2014 no real PII or production records."
+    }
+  },
+  {
+    "case_id": "T07",
+    "method": "PATCH",
+    "path": "/api/applications/APPLICATION-0004/status",
+    "request": {
+      "status": "pending"
+    },
+    "status_code": 409,
+    "response": {
+      "detail": "Invalid status transition from 'closed' to 'pending'. Allowed next statuses: open."
+    }
+  },
+  {
+    "case_id": "T08",
+    "method": "PATCH",
+    "path": "/api/applications/APPLICATION-0001/status",
+    "request": {},
+    "status_code": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body"
+          ],
+          "msg": "Value error, Provide at least one field to update: 'status' or 'reviewer_role'.",
+          "input": {},
+          "ctx": {
+            "error": {}
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "T09",
+    "method": "GET",
+    "path": "/api/applications?status=pending&role=owner&reviewer_role=recruiter",
+    "status_code": 200,
+    "response": {
+      "items": [
+        {
+          "application_id": "APPLICATION-0013",
+          "role": "owner",
+          "status": "pending",
+          "submitted_date": "Submitted Date 3",
+          "reviewer_role": "recruiter"
+        }
+      ],
+      "total": 1,
+      "filters": {
+        "status": "pending",
+        "role": "owner",
+        "reviewer_role": "recruiter"
+      },
+      "dataset_notice": "SYNTHETIC / PRACTICE DATA \u2014 no real PII or production records."
+    },
+    "invalid_filter_status_code": 422,
+    "invalid_filter_response": {
+      "detail": [
+        {
+          "type": "enum",
+          "loc": [
+            "query",
+            "status"
+          ],
+          "msg": "Input should be 'pending', 'open' or 'closed'",
+          "input": "invalid",
+          "ctx": {
+            "expected": "'pending', 'open' or 'closed'"
+          }
+        }
+      ]
+    }
+  }
+]

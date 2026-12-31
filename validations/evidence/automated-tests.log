@@ -1,0 +1,23 @@
+$ python -m unittest backend.tests.test_api -v
+exit_code=0
+
+--- STDOUT ---
+
+--- STDERR ---
+C:\Users\Nithyasree\AppData\Roaming\Python\Python314\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_T01_normal_create_list_and_status (backend.tests.test_api.ApplicationApiValidationTests.test_T01_normal_create_list_and_status) ... ok
+test_T02_empty_and_missing_required_fields_rejected (backend.tests.test_api.ApplicationApiValidationTests.test_T02_empty_and_missing_required_fields_rejected) ... ok
+test_T03_invalid_enum_constraint_violation_rejected (backend.tests.test_api.ApplicationApiValidationTests.test_T03_invalid_enum_constraint_violation_rejected) ... ok
+test_T04_duplicate_application_id_rejected (backend.tests.test_api.ApplicationApiValidationTests.test_T04_duplicate_application_id_rejected) ... ok
+test_T05_missing_application_status_returns_404 (backend.tests.test_api.ApplicationApiValidationTests.test_T05_missing_application_status_returns_404) ... ok
+test_T06_valid_status_patch_persists (backend.tests.test_api.ApplicationApiValidationTests.test_T06_valid_status_patch_persists) ... ok
+test_T07_invalid_status_transition_rejected (backend.tests.test_api.ApplicationApiValidationTests.test_T07_invalid_status_transition_rejected) ... ok
+test_T08_empty_patch_body_rejected (backend.tests.test_api.ApplicationApiValidationTests.test_T08_empty_patch_body_rejected) ... ok
+test_T09_query_filters_and_invalid_filter_enum (backend.tests.test_api.ApplicationApiValidationTests.test_T09_query_filters_and_invalid_filter_enum) ... ok
+test_T10_health_and_baseline_data_integrity (backend.tests.test_api.ApplicationApiValidationTests.test_T10_health_and_baseline_data_integrity) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.940s
+
+OK
